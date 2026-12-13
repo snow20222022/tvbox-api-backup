@@ -40,14 +40,42 @@ jobs:
       - name: 安装依赖
         run: pip install requests urllib3
 
-      # 退出码约定（脚本内置）：
-      #   0 = 至少一条解析成功（成功产物已写入 ry/，失败条目已跳过不报错）
-      #   2 = 一条都没成功（此时本步骤失败，工作流才报错）
+      # 退出码约定（脚本实际行为）：
+      #   0 = 全部条目成功
+      #   2 = 存在失败条目，但成功产物已写入 ry/（属于「部分成功」）
+      # 所以不能让 exit 2 直接判失败，改由「检查产物」按成功条数判定
       - name: 运行 ry下载器
+        id: ry
         env:
           DEBUG_FLAG: ${{ github.event.inputs.debug == 'true' && '--debug' || '' }}
           FORCE_FLAG: ${{ github.event.inputs.force == 'true' && '--force' || '' }}
-        run: python python/ry下载器.py $DEBUG_FLAG $FORCE_FLAG
+        run: |
+          set +e
+          python python/ry下载器.py $DEBUG_FLAG $FORCE_FLAG 2>&1 | tee ry-download.log
+          code=${PIPESTATUS[0]}
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          echo "下载器退出码: $code（0=全成功，2=部分失败但已产出）"
+          # 0 和 2 都交给下一步判定；其它异常码立即失败
+          if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then
+            exit "$code"
+          fi
+
+      - name: 检查产物
+        run: |
+          # 日志里的「summary: 5/8」才是真实成功条数
+          ok=$(grep -E '^[[:space:]]*summary:[[:space:]]*[0-9]+/[0-9]+' ry-download.log \
+                | tail -1 \
+                | sed -E 's/.*summary:[[:space:]]*([0-9]+)\/.*/\1/')
+          echo "成功解析条数: ${ok:-0}"
+          if [ "${ok:-0}" -eq 0 ]; then
+            echo "::error::一条都没解析成功，按约定判定为失败"
+            exit 1
+          fi
+          if ! find ry -type f -name '*.json' -print -quit | grep -q .; then
+            echo "::error::ry/ 下没有 json 产物"
+            exit 1
+          fi
+          rm -f ry-download.log
 
       - name: 提交产物
         env:
