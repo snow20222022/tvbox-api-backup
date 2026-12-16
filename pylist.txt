@@ -16,7 +16,6 @@ py_wbbb|歪比巴卜[py]|type: 3|api: https://clun.top/py/wbbb.py
 py_kkys|可可追剧[py]|type: 3|api: https://clun.top/py/kkys.py
 py_bubuzhuiju|布布追剧[py]|type: 3|api: https://clun.top/py/bubuzhuiju.py
 py_dsystv|袋鼠影视[py]|type: 3|api: https://clun.top/py/dsystv.py
-py_ysttv|影视天堂[py]|type: 3|api: https://clun.top/py/ysttv.py
 py_xlys|雪落影视[py]|type: 3|api: https://clun.top/py/xlys.py
 py_shanzha|山楂影视[py]|type: 3|api: https://clun.top/py/shanzha.py
 py_qiyoudy|奇优影视[py]|type: 3|api: https://clun.top/py/qiyoudy.py
@@ -134,6 +133,7 @@ py_瓜瓜子|☀呱子🔹备用|type: 3|api: https://7337.kstore.vip/xw/py/瓜�
 24|👖听书|type: 3|api: https://jsnz.pages.dev/f/d44dd2cf.py
 25|👖有声|type: 3|api: https://jsnz.pages.dev/f/e126d1e4.py
 测试专用|📌测试|type: 3|api: https://jsnz.pages.dev/f/e7124867.py
+py_ysttv|影视天堂[py]|type: 3|api: https://clun.top/py/ysttv.py
 短剧┃搜索1|🏠短剧┃搜1|type: 3|api: https://mpimg.cn/down.php/7e246e896fa4cf52866921b8d7e8cb.py
 短剧搜索|🏠短剧┃搜2|type: 3|api: https://mpimg.cn/down.php/18b8bebbf7b64d39a1e3a90c83a866.py
 fy|♨️枫叶｜免扫|type: 3|api: https://0.wudaozhe.net/5/lib/fy.py
